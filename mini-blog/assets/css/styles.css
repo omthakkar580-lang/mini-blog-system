@@ -1,0 +1,458 @@
+/* ૧. Global Variables & Reset */
+:root {
+    --primary: #6366f1; /* Indigo */
+    --primary-dark: #4f46e5;
+    --bg-body: #f1f5f9; /* Soft Slate Gray */
+    --bg-card: #ffffff;
+    --text-main: #0f172a; /* Dark Blue-Black */
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981; /* Emerald Green */
+    --danger: #ef4444; /* Rose Red */
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ૨. Header & Navigation */
+header {
+    background: white;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.logo h1 span {
+    color: var(--primary);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    background: var(--primary);
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(99, 102, 241, 0.2);
+}
+
+/* ૩. Blog Cards (Index Page) */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.blog-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 25px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+}
+
+.blog-card h3 {
+    margin: 10px 0;
+    font-size: 1.3rem;
+}
+
+.blog-card h3 a {
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.blog-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+/* ૪. Buttons & Action Icons (તમારા આદેશ મુજબ Bright) */
+.card-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-text {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Bright Icons Style */
+.icon-btn {
+    text-decoration: none;
+    width: 38px;
+    height: 38px;
+    background: white; /* Clean White Background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+
+.icon-btn.edit {
+    border: 2px solid var(--success);
+    color: var(--success);
+}
+
+.icon-btn.delete {
+    border: 2px solid var(--danger);
+    color: var(--danger);
+}
+
+/* Hover Effects */
+.icon-btn.edit:hover {
+    background: var(--success);
+    color: white;
+}
+
+.icon-btn.delete:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* ૫. Forms (Create/Edit Page) */
+.content-wrapper {
+    max-width: 700px;
+    margin: 50px auto;
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+.blog-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.blog-form input, 
+.blog-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.blog-form input:focus, 
+.blog-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.btn-full {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-full:hover {
+    background: var(--primary-dark);
+}
+
+/* ૬. Read Full Story Page Style */
+.story-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.story-content {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #334155;
+}
+
+/* ૭. Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 40px 0;
+}
+
+.p-link {
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.p-link.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.hint {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: -15px;
+    margin-bottom: 15px;
+}
+
+.error-box {
+    background: #fff1f2;
+    border-left: 4px solid var(--danger);
+    padding: 10px 20px;
+    margin-bottom: 25px;
+    border-radius: 4px;
+}
+
+.error-box p {
+    color: #be123c;
+    margin: 5px 0;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Footer Styles */
+.main-footer {
+    background: #1e293b; /* Dark Slate Blue */
+    color: #f8fafc;
+    padding: 60px 0 0 0;
+    margin-top: 80px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-about h1 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-about p {
+    color: #94a3b8;
+    max-width: 300px;
+}
+
+.footer-links h3, .footer-newsletter h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: white;
+    position: relative;
+}
+
+.footer-links h3::after, .footer-newsletter h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 2px;
+    background: var(--primary);
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 35px;
+    height: 35px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* Subscribe Form */
+.subscribe-form {
+    display: flex;
+    margin-top: 15px;
+}
+
+.subscribe-form input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    outline: none;
+}
+
+.subscribe-form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.subscribe-form button:hover {
+    background: var(--primary-dark);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    background: #0f172a;
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.footer-bottom {
+    background: #0f172a;
+    padding: 25px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-bottom p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.credits {
+    font-size: 1rem !important;
+    color: #94a3b8 !important;
+}
+
+.credits strong {
+    color: var(--primary); /* Om Thakkar નામ બ્લુ/ઈન્ડિગો કલરમાં દેખાશે */
+    font-weight: 600;
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .footer-about p {
+        margin: 15px auto;
+    }
+    .footer-links h3::after, .footer-newsletter h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .social-links {
+        justify-content: center;
+    }
+}
+
